@@ -1,0 +1,35 @@
+@font-face{font-family:Pretendard;src:url("./fonts/Pretendard-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Pretendard;src:url("./fonts/Pretendard-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Pretendard;src:url("./fonts/Pretendard-Black.ttf") format("truetype");font-style:normal;font-weight:900;font-display:swap}
+:root{color-scheme:light;--paper:#fff;--ink:#191919;--red:#d83436;--muted:#777;--sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400}
+body{overflow-x:hidden;overflow-anchor:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+[hidden]{display:none!important}
+.experience{width:100%;max-width:460px;min-height:100vh;min-height:100svh;margin:0 auto;background:#fff}
+.scene{position:relative;width:100%;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:30px 25px;background:white}
+.scene.is-active,.postcard-scene.is-active{animation:enter .19s ease-out both}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+.slide-button{border:0;background:none;display:flex;align-items:center;justify-content:center;width:100%;min-height:calc(100svh - 60px);padding:0;text-align:center}
+.question-inner{display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(-11px)}
+.year-kicker{font-size:clamp(35px,10vw,43px);font-weight:400;line-height:1.02;letter-spacing:-.04em;color:var(--red)}
+.question-heading{font-size:clamp(44px,12.1vw,53px);font-weight:700;line-height:1.18;letter-spacing:-.055em;word-break:keep-all}
+.questionmark{color:var(--red);margin-left:1px}
+.duck-meme{display:block;width:100%;max-width:385px;height:auto;object-fit:contain}
+.postcard-scene{min-height:100vh;min-height:100svh;padding:max(7px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
+.postcard-shell{width:100%;max-width:368px;perspective:1200px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:pointer;outline:none}
+.postcard{position:relative;width:100%;aspect-ratio:772/1536;transform-style:preserve-3d;transform:rotateY(var(--card-angle,0deg));transition:transform .72s cubic-bezier(.35,.05,.2,1);will-change:transform}
+.postcard-shell:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+.postcard img{pointer-events:none;-webkit-user-drag:none}
+.postcard-face{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:white;border:1px solid #e0e0df;box-shadow:0 3px 12px #0000000c;overflow:hidden;border-radius:1px}
+.postcard-front{padding:0;display:flex;align-items:center;justify-content:center;transform:rotateY(0deg)}
+.postcard-art{display:block;width:100%;height:100%;overflow:hidden;padding:12px;cursor:pointer}
+.postcard-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;mix-blend-mode:normal}
+.postcard-back{transform:rotateY(180deg);padding:6px 8px;display:flex;align-items:center;justify-content:center}
+.postcard-back img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(1.35) contrast(1.85);mix-blend-mode:multiply}
+.postcard-back img.cleaned{filter:none;mix-blend-mode:normal}
+.root-page{display:flex;min-height:100svh;align-items:center;justify-content:center;text-align:center;padding:24px}.root-page h1{font-size:64px;color:var(--red);margin:0 0 3px;font-weight:700;letter-spacing:-.05em}.root-page p{font-size:17px;margin:0}
+@media(min-width:461px){body{background:#fafafa}.experience{border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
